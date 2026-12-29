@@ -1,0 +1,10 @@
+project: savantenvs/microReticulum
+target: fuzz_bytes_hex
+image: ${MAYHEM_DOCKER_REGISTRY}/${MAYHEM_REPO}:${MAYHEM_TAG}
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_bytes_hex/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_bytes_hex
+    libfuzzer: true
+    timeout: 30

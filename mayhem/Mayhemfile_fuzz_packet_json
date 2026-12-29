@@ -1,0 +1,10 @@
+project: savantenvs/microReticulum
+target: fuzz_packet_json
+image: ${MAYHEM_DOCKER_REGISTRY}/${MAYHEM_REPO}:${MAYHEM_TAG}
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_packet_json/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_packet_json
+    libfuzzer: true
+    timeout: 30
